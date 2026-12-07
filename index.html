@@ -57,7 +57,8 @@ Visit electricautonomy.com
 
 <footer style="padding: 56px max(24px, 5.5vw); background: #0A1D2E; color: #C9D8E2">
 <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.6">
-<p style="margin: 0; color: #ffffff; font-weight: 500">&copy; 2019&ndash;2026 ArcAscent Inc. All rights reserved.</p>
+<p style="margin: 0; color: #ffffff; font-weight: 500">&copy; 2019&ndash;<span id="year">2026</span> ArcAscent Inc. All rights reserved.</p>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 <p style="margin: 0">Electric Autonomy&reg;, EV Fleets Pro&reg; and Jobs In Motion&reg; are registered trademarks of ArcAscent Inc.<br>EV &amp; Charging Expo&trade;, kWh Summit&trade;, Canadian Clean Fleet Awards&trade; and EV Innovation &amp; Technology Conference&trade; are trademarks of ArcAscent Inc.</p>
 </div>
 </footer>
