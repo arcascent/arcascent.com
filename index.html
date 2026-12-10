@@ -15,7 +15,14 @@
 body{margin:0;background:#ffffff}
 a{color:#0B6E7F}a:hover{color:#06485A}
 .footlink{color:#8FDDE8;text-decoration:underline;text-underline-offset:3px}.footlink:hover{color:#ffffff}
-.hero{background:linear-gradient(90deg,rgba(6,24,40,0.62) 0%,rgba(6,24,40,0.3) 50%,rgba(6,24,40,0) 100%),url(images/hero-electricity.jpg) center/cover no-repeat}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero>.fx{position:absolute;inset:0;pointer-events:none}
+.hero-img{z-index:-3;background:url(images/hero-electricity.jpg) center/cover no-repeat;transform-origin:65% 50%;animation:heroZoom 26s ease-in-out infinite alternate}
+.hero-tint{z-index:-2;background:linear-gradient(-45deg,#5FE3F0,#0B6E7F,#06485A,#5FE3F0,#0B6E7F,#06485A) 0% 0%/400% 400%;mix-blend-mode:soft-light;opacity:.85;animation:heroTint 14s ease infinite}
+.hero-shade{z-index:-1;background:linear-gradient(90deg,rgba(6,24,40,0.62) 0%,rgba(6,24,40,0.3) 50%,rgba(6,24,40,0) 100%)}
+@keyframes heroTint{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.hero-tint,.hero-img{animation:none}}
 .cta:hover{background:#0A1D2E !important;color:#ffffff !important}
 .cta:focus-visible{outline:3px solid #0B6E7F;outline-offset:3px}
 .m-br{display:none}
@@ -34,6 +41,9 @@ a{color:#0B6E7F}a:hover{color:#06485A}
 </header>
 
 <section class="hero" style="min-height: 380px; box-sizing: border-box; display: flex; align-items: center; padding: 56px max(24px, 5.5vw)">
+<div class="fx hero-img" aria-hidden="true"></div>
+<div class="fx hero-tint" aria-hidden="true"></div>
+<div class="fx hero-shade" aria-hidden="true"></div>
 <div style="max-width: 1280px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
 <h1 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: clamp(46px, 6.2vw, 84px); line-height: 1.05; color: #ffffff; letter-spacing: -0.01em">Sustainable future.</h1>
 <p style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 400; font-size: clamp(24px, 2.8vw, 36px); line-height: 1.25; color: #FFFFFF">From early adopters,<br class="m-br"> to mass market.</p>
